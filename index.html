@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Scraper - Busca de Produtos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="scr/style.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <div class="container">
+          <h1 class="logo">
+            <span class="logo-icon">🔍</span>
+            Amazon Scraper
+          </h1>
+          <p class="subtitle">Encontre produtos da Amazon de forma rápida e organizada</p>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="container">
+          <section class="search-section">
+            <div class="search-card">
+              <h2>Buscar Produtos</h2>
+              <form id="search-form" class="search-form">
+                <div class="input-group">
+                  <input 
+                    type="text" 
+                    id="keyword-input" 
+                    placeholder="Digite o que você está procurando..."
+                    required
+                    autocomplete="off"
+                  />
+                  <button type="submit" id="search-btn" class="search-btn">
+                    <span class="btn-text">Buscar</span>
+                    <span class="btn-loading">
+                      <span class="spinner"></span>
+                      Buscando...
+                    </span>
+                  </button>
+                </div>
+                <div class="search-examples">
+                  <span>Exemplos:</span>
+                  <button type="button" class="example-btn" data-keyword="smartphone">smartphone</button>
+                  <button type="button" class="example-btn" data-keyword="notebook">notebook</button>
+                  <button type="button" class="example-btn" data-keyword="fone de ouvido">fone de ouvido</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="results-section" class="results-section hidden">
+            <div class="results-header">
+              <h3 id="results-title">Resultados da busca</h3>
+              <div id="results-count" class="results-count"></div>
+            </div>
+            <div id="products-grid" class="products-grid"></div>
+          </section>
+
+          <section id="loading-section" class="loading-section hidden">
+            <div class="loading-card">
+              <div class="loading-spinner"></div>
+              <h3>Buscando produtos...</h3>
+              <p>Isso pode levar alguns segundos</p>
+            </div>
+          </section>
+
+          <section id="error-section" class="error-section hidden">
+            <div class="error-card">
+              <div class="error-icon">⚠️</div>
+              <h3>Ops! Algo deu errado</h3>
+              <p id="error-message">Erro desconhecido</p>
+              <button id="retry-btn" class="retry-btn">Tentar novamente</button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="container">
+          <p>&copy; 2025 Amazon Scraper. Desenvolvido com Bun + Vite</p>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
